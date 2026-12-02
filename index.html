@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sit Ready — The Sitter Handover Sheet Pros Wish Every Client Left</title>
+<meta name="description" content="Build the handover sheet a professional pet sitter wishes every client left: feeding, meds, vet, quirks and house notes in one printable page, plus a day-by-day checklist for the whole stay. Free, no signup, nothing leaves your browser.">
+<style>
+  :root{
+    --ink:#2b2118; --ink2:#5c4a38; --paper:#fffaf1; --card:#ffffff;
+    --gold:#c8892a; --gold2:#e8a83e; --goldsoft:#f7e7c8; --line:#e7d9c3;
+    --green:#3e7d4e; --red:#b3402e; --radius:16px;
+    --shadow:0 6px 24px rgba(90,60,20,.10);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Georgia,'Times New Roman',serif;background:linear-gradient(180deg,#fdf3dd 0%,#f7ead2 340px,#f3ead9 100%);color:var(--ink);}
+  .sans{font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+  header.hero{max-width:1080px;margin:0 auto;padding:34px 20px 8px;text-align:center}
+  .badge{display:inline-block;background:var(--ink);color:#ffd98a;font-family:-apple-system,'Segoe UI',Roboto,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:6px 14px;border-radius:999px}
+  h1{font-size:clamp(38px,6vw,58px);margin:14px 0 6px;line-height:1.05}
+  h1 .gold{color:var(--gold)}
+  .tagline{font-size:clamp(16px,2.4vw,20px);color:var(--ink2);max-width:720px;margin:0 auto;line-height:1.5}
+  .wrap{max-width:1080px;margin:0 auto;padding:18px 20px 30px;display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+  @media(max-width:860px){.wrap{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:20px}
+  .card h2{margin:0 0 4px;font-size:22px}
+  .card h2 .n{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#fff;align-items:center;justify-content:center;font-size:15px;margin-right:8px;vertical-align:2px;font-family:-apple-system,'Segoe UI',Roboto,sans-serif;font-weight:700}
+  .hint{color:var(--ink2);font-size:14px;margin:0 0 14px;line-height:1.45}
+  label{display:block;font-family:-apple-system,'Segoe UI',Roboto,sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.02em;color:var(--ink2);margin:12px 0 5px;text-transform:uppercase}
+  input,select,textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;font-size:15px;font-family:-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:#fffdf8}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold2);box-shadow:0 0 0 3px rgba(232,168,62,.25)}
+  textarea{resize:vertical;min-height:56px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:480px){.row2{grid-template-columns:1fr}}
+  .petcard{border:1.5px dashed var(--gold2);border-radius:12px;padding:14px;margin-bottom:14px;background:#fffaf1}
+  .petcard .pethead{display:flex;justify-content:space-between;align-items:center}
+  .petcard .pethead strong{font-size:17px}
+  .btn{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;font-weight:700;border:none;cursor:pointer;border-radius:999px;padding:11px 20px;font-size:15px;transition:transform .08s ease, box-shadow .15s ease}
+  .btn:active{transform:scale(.97)}
+  .btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#fff;box-shadow:0 4px 14px rgba(200,137,42,.35)}
+  .btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink2)}
+  .btn-small{padding:7px 14px;font-size:13px}
+  .btn-danger{background:#fff;border:1.5px solid #e5b6ac;color:var(--red)}
+  .meterwrap{background:#f1e6d0;border-radius:999px;height:14px;overflow:hidden;margin:8px 0 4px}
+  .meter{height:100%;background:linear-gradient(90deg,var(--gold2),var(--green));width:0%;transition:width .4s ease;border-radius:999px}
+  /* Sheet preview */
+  .sheet{background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:var(--shadow);padding:26px 24px;font-size:14.5px;line-height:1.5}
+  .sheet h3{margin:0;font-size:24px;border-bottom:3px solid var(--gold);padding-bottom:8px}
+  .sheet .sub{color:var(--ink2);font-family:-apple-system,'Segoe UI',Roboto,sans-serif;font-size:13px;margin:6px 0 14px}
+  .sheet h4{margin:16px 0 6px;font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);font-family:-apple-system,'Segoe UI',Roboto,sans-serif}
+  .sheet table{width:100%;border-collapse:collapse;font-family:-apple-system,'Segoe UI',Roboto,sans-serif;font-size:13.5px}
+  .sheet td{padding:5px 8px;border-bottom:1px solid #eee2cc;vertical-align:top}
+  .sheet td.k{width:34%;color:var(--ink2);font-weight:600}
+  .sheet .petblock{border:1px solid #eee2cc;border-radius:8px;padding:10px 12px;margin-bottom:10px}
+  .sheet .petblock b{font-size:16px}
+  .empty{color:#a08b6d;font-style:italic}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  /* Checklist */
+  .dayblock{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px;background:#fffdf8}
+  .dayblock h4{margin:0 0 8px;font-size:16px}
+  .dayblock h4 .done{color:var(--green);font-family:-apple-system,'Segoe UI',Roboto,sans-serif;font-size:12.5px;font-weight:700}
+  .task{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px dotted #eee2cc;font-family:-apple-system,'Segoe UI',Roboto,sans-serif;font-size:14.5px}
+  .task:last-child{border-bottom:none}
+  .task input{width:19px;height:19px;margin-top:2px;accent-color:var(--green);flex:none}
+  .task.checked span{text-decoration:line-through;color:#9a8a76}
+  .task .when{flex:none;font-size:11px;font-weight:700;letter-spacing:.06em;color:#fff;background:var(--gold);border-radius:6px;padding:2px 7px;margin-top:2px;text-transform:uppercase}
+  .task .when.eve{background:#7a5ba6}.task .when.mid{background:#4a7d8c}
+  /* Tips */
+  .tips{max-width:1080px;margin:0 auto;padding:0 20px 10px}
+  .tipgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+  .tip{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+  .tip b{display:block;margin-bottom:5px;font-size:16px}
+  .tip p{margin:0;color:var(--ink2);font-size:14px;line-height:1.5;font-family:-apple-system,'Segoe UI',Roboto,sans-serif}
+  /* Tip jar + door */
+  .tipjar{background:linear-gradient(160deg,#fff8e8,#fbeecd);border:2px solid var(--gold2);border-radius:var(--radius);padding:20px;text-align:center;box-shadow:var(--shadow)}
+  .tipjar h3{margin:0 0 6px;font-size:21px}
+  .tipjar p{margin:0 0 14px;color:var(--ink2);font-size:14.5px;line-height:1.5}
+  .bananas{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .banana{display:inline-block;text-decoration:none;background:#fff;border:2px solid var(--gold);color:var(--ink);font-family:-apple-system,'Segoe UI',Roboto,sans-serif;font-weight:700;padding:10px 16px;border-radius:999px;font-size:15px;transition:transform .12s ease}
+  .banana:hover{transform:translateY(-2px) rotate(-1.5deg)}
+  .door{max-width:1080px;margin:6px auto 0;padding:0 20px}
+  .doorcard{background:var(--ink);color:#f7e7c8;border-radius:var(--radius);padding:22px;text-align:center}
+  .doorcard a{color:#ffd98a;font-weight:700}
+  .doorcard p{margin:6px 0 0;font-family:-apple-system,'Segoe UI',Roboto,sans-serif;font-size:15px;line-height:1.55}
+  footer{max-width:1080px;margin:0 auto;padding:26px 20px 44px;text-align:center;color:var(--ink2);font-family:-apple-system,'Segoe UI',Roboto,sans-serif;font-size:13px;line-height:1.6}
+  .sticky{position:sticky;top:14px}
+  @media(max-width:860px){.sticky{position:static}}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#ffd98a;font-family:-apple-system,'Segoe UI',Roboto,sans-serif;font-weight:600;padding:12px 22px;border-radius:999px;transition:transform .3s ease;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+  @media print{
+    body{background:#fff}
+    header.hero,.col-form,.tips,.door,footer,.tipjar,.actions,.toast,.noprint{display:none !important}
+    .wrap{display:block;padding:0}
+    .sheet{box-shadow:none;border:none;padding:0}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="badge">🍌 Banana Arcade · Daily Build</span>
+  <h1>Sit <span class="gold">Ready</span></h1>
+  <p class="tagline">The handover sheet a professional pet sitter wishes every client left. Feeding, meds, vet, quirks and house notes — in one printable page, with a day-by-day checklist for the whole stay. Fill it in once, hand it over, actually relax on your trip.</p>
+</header>
+
+<div class="wrap">
+  <!-- ============ FORM COLUMN ============ -->
+  <div class="col-form">
+    <div class="card">
+      <h2><span class="n">1</span>The trip</h2>
+      <p class="hint">Who's going, who's sitting, and when. Everything stays in your browser — nothing is uploaded anywhere.</p>
+      <div class="row2">
+        <div><label>Your name</label><input id="f-owner" placeholder="e.g. Alex Morgan"></div>
+        <div><label>Sitter's name</label><input id="f-sitter" placeholder="e.g. Sam (neighbor)"></div>
+      </div>
+      <div class="row2">
+        <div><label>You leave</label><input id="f-start" type="date"></div>
+        <div><label>You're back</label><input id="f-end" type="date"></div>
+      </div>
+      <label>Best way to reach you on the trip</label>
+      <input id="f-reach" placeholder="e.g. Text first — 555-010-2233. Hotel wifi after 6pm.">
+      <label>Home address (for the sitter's copy)</label>
+      <input id="f-address" placeholder="Street, city — only printed on your sheet">
+    </div>
+
+    <div class="card">
+      <h2><span class="n">2</span>The pets</h2>
+      <p class="hint">Exact amounts beat vibes. "One blue scoop, level, twice a day" is a measurement. "Some food" is a guessing game your sitter will lose.</p>
+      <div id="pets"></div>
+      <button class="btn btn-ghost" id="addPet" type="button">+ Add another pet</button>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">3</span>If something goes wrong</h2>
+      <p class="hint">The section nobody wants to write and everybody needs. A sitter with a vet's number and permission to use it can act in minutes instead of panicking.</p>
+      <div class="row2">
+        <div><label>Emergency contact</label><input id="f-ecname" placeholder="Name — e.g. Mom (has a key)"></div>
+        <div><label>Their phone</label><input id="f-ecphone" placeholder="555-010-7788"></div>
+      </div>
+      <div class="row2">
+        <div><label>Vet clinic</label><input id="f-vet" placeholder="e.g. Desert View Animal Hospital"></div>
+        <div><label>Vet phone</label><input id="f-vetphone" placeholder="555-010-4411"></div>
+      </div>
+      <label>Vet address / after-hours plan</label>
+      <input id="f-vetaddr" placeholder="e.g. 1200 Cactus Rd — after hours use Valley ER on 5th">
+      <label>Spending permission</label>
+      <select id="f-spend">
+        <option value="">Choose what your sitter may authorize…</option>
+        <option>Emergency care up to $250 without calling me</option>
+        <option>Emergency care up to $500 without calling me</option>
+        <option>Emergency care up to $1,000 without calling me</option>
+        <option>Any emergency care needed — call me after they're stable</option>
+        <option>Call me before any vet spend, no exceptions</option>
+      </select>
+    </div>
+
+    <div class="card">
+      <h2><span class="n">4</span>The house</h2>
+      <p class="hint">Where things live, what day the trash goes out, and the quirks of the house itself — the stuff that's obvious to you and invisible to everyone else.</p>
+      <label>Food, leashes &amp; supplies live…</label>
+      <input id="f-supplies" placeholder="e.g. Food bin in pantry, leashes on the hook by the garage door">
+      <div class="row2">
+        <div><label>Trash / recycling day</label><input id="f-trash" placeholder="e.g. Bins out Tuesday night"></div>
+        <div><label>Plants to water</label><input id="f-plants" placeholder="e.g. Two porch pots, every other day"></div>
+      </div>
+      <label>Alarm, thermostat, wifi, anything with a code or a trick</label>
+      <textarea id="f-house" placeholder="e.g. Alarm code 4417, disarm within 30 seconds. Back door sticks — lift while you pull."></textarea>
+      <label>Anything else the sitter should know</label>
+      <textarea id="f-extra" placeholder="e.g. Mail in the box daily, please. The cat will try to convince you she hasn't eaten. She has."></textarea>
+    </div>
+
+    <div class="tipjar">
+      <h3>🍌 Feed KONG a banana</h3>
+      <p>Built by Queston + KONG and kept free on purpose — feed KONG a banana if it made your day.</p>
+      <div class="bananas">
+        <a class="banana" href="https://paypal.me/queston/3" target="_blank" rel="noopener">🍌 Banana · $3</a>
+        <a class="banana" href="https://paypal.me/queston/5" target="_blank" rel="noopener">🍌🍌 Banana Bunch · $5</a>
+        <a class="banana" href="https://paypal.me/queston/10" target="_blank" rel="noopener">🍌🍌🍌 Banana Feast · $10</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ PREVIEW COLUMN ============ -->
+  <div class="sticky">
+    <div class="card">
+      <h2>Your handover sheet</h2>
+      <p class="hint" style="margin-bottom:6px">Sheet completeness: <b id="meterLabel">0%</b> — the more complete it is, the fewer 11pm texts you'll get from the road.</p>
+      <div class="meterwrap"><div class="meter" id="meter"></div></div>
+      <div class="actions noprint">
+        <button class="btn btn-gold" id="printBtn" type="button">🖨 Print the sheet</button>
+        <button class="btn btn-ghost" id="copyBtn" type="button">Copy as text</button>
+        <button class="btn btn-ghost" id="exampleBtn" type="button">Load an example</button>
+        <button class="btn btn-danger" id="clearBtn" type="button">Clear all</button>
+      </div>
+    </div>
+    <div class="sheet" id="sheet"></div>
+  </div>
+</div>
+
+<!-- ============ CHECKLIST ============ -->
+<div class="tips">
+  <div class="card">
+    <h2>The stay checklist</h2>
+    <p class="hint">Built automatically from your dates and your pets' routines — hand it to your sitter, or keep it if you're the one sitting. Checking things off is saved on this device. <b id="stayProgress"></b></p>
+    <div id="checklist"></div>
+  </div>
+</div>
+
+<!-- ============ PRO TIPS ============ -->
+<div class="tips">
+  <h2 style="font-size:24px;margin:8px 0 14px">Five things pros wish every client did</h2>
+  <div class="tipgrid">
+    <div class="tip"><b>Measure the food. Really.</b><p>"A scoop" is not a unit. Write the exact amount and where the measuring cup lives. Overfeeding is the #1 quiet problem of every sit — pets gain weight and sitters get blamed for a guessing game.</p></div>
+    <div class="tip"><b>Leave a worn shirt.</b><p>One t-shirt you've worn, left on the pet's bed. Your smell is the cheapest anti-anxiety tool there is, and the first night away is the hardest one. It works better than any gadget.</p></div>
+    <div class="tip"><b>Freeze a stuffed Kong for day one.</b><p>Peanut butter, kibble, a little water, frozen solid the night before you leave. It buys the sitter a calm first evening and gives an anxious dog a job instead of a worry.</p></div>
+    <div class="tip"><b>Write the permission down.</b><p>A note that says "my sitter may authorize emergency care up to $X" — signed, with the vet's number — turns a 40-minute phone chase into a pet already being treated.</p></div>
+    <div class="tip"><b>Keep the routine boring.</b><p>Same walk route, same feeding spot, same bedtime words. Pets don't need a vacation from their routine while you're on yours — familiar is what calm feels like to them.</p></div>
+    <div class="tip"><b>Confess the quirks.</b><p>Door-darter? Counter surfer? Terrified of the vacuum? The sitter who knows is the sitter who prevents. Nobody judges a quirk — they judge finding out the hard way.</p></div>
+  </div>
+</div>
+
+<div class="door">
+  <div class="doorcard">
+    <div style="font-size:19px"><b>In the Phoenix area?</b></div>
+    <p>Sit Ready was built by the people behind <a href="https://walknsit.com" target="_blank" rel="noopener">WalkNSit Elite Pet Care</a> — professional house sitting and dog walking across Laveen, Ahwatukee and south Phoenix. This sheet is the exact handover we wish every client left us.</p>
+  </div>
+</div>
+
+<div class="tips" style="margin-top:20px">
+  <div class="tipjar">
+    <h3>🍌 Sheet's ready. Banana time?</h3>
+    <p>Built by Queston + KONG and kept free on purpose — feed KONG a banana if it made your day.</p>
+    <div class="bananas">
+      <a class="banana" href="https://paypal.me/queston/3" target="_blank" rel="noopener">🍌 Banana · $3</a>
+      <a class="banana" href="https://paypal.me/queston/5" target="_blank" rel="noopener">🍌🍌 Banana Bunch · $5</a>
+      <a class="banana" href="https://paypal.me/queston/10" target="_blank" rel="noopener">🍌🍌🍌 Banana Feast · $10</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Sit Ready · A Banana Arcade daily build by Queston + KONG · Free forever, no signup, no tracking — your details never leave this browser.<br>
+  More free builds and calm worlds at <a href="https://auraflowfocus.com" style="color:var(--gold)">auraflowfocus.com</a>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const LS_KEY = 'sitReadyV1';
+const FIELDS = ['owner','sitter','start','end','reach','address','ecname','ecphone','vet','vetphone','vetaddr','spend','supplies','trash','plants','house','extra'];
+let state = { fields:{}, pets:[], checks:{} };
+
+function blankPet(){ return {name:'',type:'Dog',detail:'',food:'',meds:'',walk:'',quirks:''}; }
+function todayStr(d){ return d.toISOString().slice(0,10); }
+
+function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
+function load(){
+  try{ const raw = localStorage.getItem(LS_KEY); if(raw){ state = JSON.parse(raw); } }catch(e){}
+  if(!state.pets || !state.pets.length) state.pets = [blankPet()];
+  if(!state.fields) state.fields = {};
+  if(!state.checks) state.checks = {};
+  if(!state.fields.start){ const t=new Date(); state.fields.start = todayStr(t); }
+  if(!state.fields.end){ const t=new Date(); t.setDate(t.getDate()+3); state.fields.end = todayStr(t); }
+}
+
+/* ---------- pets form ---------- */
+function renderPets(){
+  const box = $('pets'); box.innerHTML = '';
+  state.pets.forEach((p,i)=>{
+    const d = document.createElement('div'); d.className='petcard';
+    d.innerHTML = `
+      <div class="pethead"><strong>Pet ${i+1}</strong>
+      ${state.pets.length>1?`<button class="btn btn-danger btn-small" data-del="${i}" type="button">Remove</button>`:''}</div>
+      <div class="row2">
+        <div><label>Name</label><input data-p="${i}" data-k="name" placeholder="e.g. Captain" value="${esc(p.name)}"></div>
+        <div><label>Type</label><select data-p="${i}" data-k="type">
+          ${['Dog','Cat','Bird','Rabbit','Reptile','Fish','Other'].map(t=>`<option ${t===p.type?'selected':''}>${t}</option>`).join('')}
+        </select></div>
+      </div>
+      <label>Breed / age / size</label><input data-p="${i}" data-k="detail" placeholder="e.g. Golden retriever, 4 yrs, 70 lbs" value="${esc(p.detail)}">
+      <label>Food — what, exactly how much, when</label><input data-p="${i}" data-k="food" placeholder="e.g. 1 level cup kibble + 1/2 can wet, 7am & 5pm" value="${esc(p.food)}">
+      <label>Medication — name, dose, when (or "none")</label><input data-p="${i}" data-k="meds" placeholder="e.g. Apoquel 16mg, one tablet with dinner" value="${esc(p.meds)}">
+      <label>Walks / exercise / litter routine</label><input data-p="${i}" data-k="walk" placeholder="e.g. 30-min morning walk, short evening loop; harness, not collar" value="${esc(p.walk)}">
+      <label>Quirks, fears &amp; favorites</label><textarea data-p="${i}" data-k="quirks" placeholder="e.g. Door-darter — leash before opening. Scared of thunder. Loves the blue ball.">${esc(p.quirks)}</textarea>`;
+    box.appendChild(d);
+  });
+  box.querySelectorAll('input,select,textarea').forEach(el=>{
+    el.addEventListener('input', e=>{
+      const i = +e.target.dataset.p, k = e.target.dataset.k;
+      state.pets[i][k] = e.target.value; save(); renderAll(false);
+    });
+  });
+  box.querySelectorAll('[data-del]').forEach(b=> b.addEventListener('click', ()=>{
+    state.pets.splice(+b.dataset.del,1); save(); renderPets(); renderAll(false);
+  }));
+}
+function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+
+/* ---------- sheet ---------- */
+function fmtDate(s){
+  if(!s) return '';
+  const d = new Date(s+'T12:00:00');
+  return d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+}
+function val(k){ return (state.fields[k]||'').trim(); }
+function line(k,label){ const v = val(k); return `<tr><td class="k">${label}</td><td>${v?esc(v):'<span class="empty">—</span>'}</td></tr>`; }
+
+function renderSheet(){
+  const f = state.fields;
+  const days = dayList();
+  const petBlocks = state.pets.map(p=>`
+    <div class="petblock"><b>${esc(p.name)||'<span class="empty">Unnamed pet</span>'}</b> · ${esc(p.type)}${p.detail?` · ${esc(p.detail)}`:''}
+      <table>
+      <tr><td class="k">Food</td><td>${p.food?esc(p.food):'<span class="empty">—</span>'}</td></tr>
+      <tr><td class="k">Medication</td><td>${p.meds?esc(p.meds):'<span class="empty">—</span>'}</td></tr>
+      <tr><td class="k">Walks / routine</td><td>${p.walk?esc(p.walk):'<span class="empty">—</span>'}</td></tr>
+      <tr><td class="k">Quirks &amp; favorites</td><td>${p.quirks?esc(p.quirks):'<span class="empty">—</span>'}</td></tr>
+      </table></div>`).join('');
+  $('sheet').innerHTML = `
+    <h3>🐾 Pet Sitter Handover Sheet</h3>
+    <p class="sub">${val('owner')?`For <b>${esc(val('owner'))}</b>'s pets`:'For your pets'}${val('sitter')?` · Sitter: <b>${esc(val('sitter'))}</b>`:''}${days.length?` · ${fmtDate(f.start)} → ${fmtDate(f.end)} (${days.length} day${days.length>1?'s':''})`:''}</p>
+    <h4>Reach the owner</h4><table>${line('reach','Best contact')}${line('address','Home address')}</table>
+    <h4>The pets</h4>${petBlocks}
+    <h4>If something goes wrong</h4><table>
+      ${line('ecname','Emergency contact')}${line('ecphone','Contact phone')}
+      ${line('vet','Vet clinic')}${line('vetphone','Vet phone')}${line('vetaddr','Vet address / ER')}
+      ${line('spend','Sitter may authorize')}</table>
+    <h4>The house</h4><table>
+      ${line('supplies','Food & supplies')}${line('trash','Trash day')}${line('plants','Plants')}
+      ${line('house','Alarm / codes / tricks')}${line('extra','Anything else')}</table>
+    <p class="sub" style="margin-top:14px">Made with Sit Ready — free at questonryan-coder.github.io/sit-ready · Thank you for taking good care of them. 🐾</p>`;
+  // completeness
+  let score = 0, total = 10;
+  if(val('owner')) score++;
+  if(val('sitter')) score++;
+  if(val('start')&&val('end')) score++;
+  if(val('reach')) score++;
+  if(state.pets.some(p=>p.name.trim())) score++;
+  if(state.pets.some(p=>p.food.trim())) score++;
+  if(val('ecname')&&val('ecphone')) score++;
+  if(val('vet')&&val('vetphone')) score++;
+  if(val('spend')) score++;
+  if(val('supplies')||val('house')) score++;
+  const pct = Math.round(score/total*100);
+  $('meter').style.width = pct+'%';
+  $('meterLabel').textContent = pct+'%';
+}
+
+/* ---------- checklist ---------- */
+function dayList(){
+  const s = val('start'), e = val('end');
+  if(!s||!e) return [];
+  const a = new Date(s+'T12:00:00'), b = new Date(e+'T12:00:00');
+  if(isNaN(a)||isNaN(b)||b<a) return [];
+  const out = []; const d = new Date(a);
+  while(d<=b && out.length<31){ out.push(todayStr(d)); d.setDate(d.getDate()+1); }
+  return out;
+}
+function tasksFor(dayIdx, totalDays){
+  const t = [];
+  const named = state.pets.filter(p=>p.name.trim());
+  const petsLabel = named.length? named.map(p=>p.name).join(' & ') : 'the pets';
+  named.forEach(p=>{
+    if(p.food.trim()) t.push(['AM',`Feed ${p.name}: ${p.food}`]);
+    if(p.meds.trim() && p.meds.trim().toLowerCase()!=='none') t.push(['AM',`${p.name}'s medication: ${p.meds} (check the sheet for AM/PM doses)`]);
+    if(p.walk.trim()) t.push(['MID',`${p.name}: ${p.walk}`]);
+  });
+  if(!named.length) t.push(['AM','Feed the pets (add their details above and this list gets specific)']);
+  t.push(['AM',`Fresh water for ${petsLabel}, full bowl`]);
+  t.push(['MID','Midday check-in: potty break, play, quick photo for the owner']);
+  if(val('plants')) t.push(['MID',`Plants: ${val('plants')}`]);
+  named.forEach(p=>{ if(p.food.trim()) t.push(['PM',`Evening feed for ${p.name}`]); });
+  t.push(['PM','Evening walk / litter scoop, lights as the owner left them']);
+  if(dayIdx===0) t.push(['PM','First night: keep the routine boring — same spots, same words. Text the owner one good photo.']);
+  if(dayIdx===totalDays-1) t.push(['PM','Last day: fresh water, food for tonight, note anything the owner should know. Welcome home!']);
+  return t;
+}
+function renderChecklist(){
+  const days = dayList(); const box = $('checklist'); box.innerHTML='';
+  let totalTasks=0, doneTasks=0;
+  if(!days.length){ box.innerHTML = '<p class="empty">Set your leave and return dates above and the checklist builds itself.</p>'; $('stayProgress').textContent=''; return; }
+  days.forEach((ds,di)=>{
+    const tasks = tasksFor(di, days.length);
+    const div = document.createElement('div'); div.className='dayblock';
+    const doneCount = tasks.filter((_,ti)=> state.checks[ds+'|'+ti]).length;
+    totalTasks += tasks.length; doneTasks += doneCount;
+    div.innerHTML = `<h4>${fmtDate(ds)} ${doneCount===tasks.length?'<span class="done">· ALL DONE ✓</span>':`<span class="done">${doneCount}/${tasks.length}</span>`}</h4>` +
+      tasks.map((tk,ti)=>{
+        const key = ds+'|'+ti; const on = !!state.checks[key];
+        const whenCls = tk[0]==='AM'?'':(tk[0]==='MID'?'mid':'eve');
+        return `<label class="task ${on?'checked':''}"><input type="checkbox" data-key="${key}" ${on?'checked':''}><span class="when ${whenCls}">${tk[0]}</span><span>${esc(tk[1])}</span></label>`;
+      }).join('');
+    box.appendChild(div);
+  });
+  box.querySelectorAll('input[type=checkbox]').forEach(c=> c.addEventListener('change', e=>{
+    state.checks[e.target.dataset.key] = e.target.checked; save(); renderChecklist();
+  }));
+  $('stayProgress').textContent = totalTasks? `Stay progress: ${doneTasks} of ${totalTasks} tasks done.` : '';
+}
+
+/* ---------- text summary ---------- */
+function textSummary(){
+  const f = state.fields; const L = [];
+  L.push('PET SITTER HANDOVER SHEET');
+  if(val('owner')) L.push('Owner: '+val('owner'));
+  if(val('sitter')) L.push('Sitter: '+val('sitter'));
+  L.push('Dates: '+fmtDate(f.start)+' -> '+fmtDate(f.end));
+  if(val('reach')) L.push('Reach me: '+val('reach'));
+  if(val('address')) L.push('Home: '+val('address'));
+  state.pets.forEach(p=>{ if(!p.name && !p.food) return;
+    L.push('', (p.name||'Pet')+' ('+p.type+(p.detail?', '+p.detail:'')+')');
+    if(p.food) L.push('  Food: '+p.food);
+    if(p.meds) L.push('  Meds: '+p.meds);
+    if(p.walk) L.push('  Routine: '+p.walk);
+    if(p.quirks) L.push('  Quirks: '+p.quirks);
+  });
+  L.push('', 'EMERGENCIES');
+  if(val('ecname')) L.push('Contact: '+val('ecname')+' '+val('ecphone'));
+  if(val('vet')) L.push('Vet: '+val('vet')+' '+val('vetphone'));
+  if(val('vetaddr')) L.push('Vet address/ER: '+val('vetaddr'));
+  if(val('spend')) L.push('May authorize: '+val('spend'));
+  L.push('', 'THE HOUSE');
+  if(val('supplies')) L.push('Supplies: '+val('supplies'));
+  if(val('trash')) L.push('Trash: '+val('trash'));
+  if(val('plants')) L.push('Plants: '+val('plants'));
+  if(val('house')) L.push('House notes: '+val('house'));
+  if(val('extra')) L.push('Also: '+val('extra'));
+  return L.join('\n');
+}
+
+/* ---------- wiring ---------- */
+function renderAll(rerenderPets=true){ if(rerenderPets) renderPets(); renderSheet(); renderChecklist(); }
+FIELDS.forEach(k=>{
+  const el = $('f-'+k);
+  el.addEventListener('input', ()=>{ state.fields[k]=el.value; save(); renderSheet(); renderChecklist(); });
+  el.addEventListener('change', ()=>{ state.fields[k]=el.value; save(); renderSheet(); renderChecklist(); });
+});
+$('addPet').addEventListener('click', ()=>{ state.pets.push(blankPet()); save(); renderPets(); renderSheet(); });
+$('printBtn').addEventListener('click', ()=> window.print());
+$('copyBtn').addEventListener('click', async ()=>{
+  const txt = textSummary();
+  try{ await navigator.clipboard.writeText(txt); toast('Sheet copied — paste it anywhere 📋'); }
+  catch(e){
+    const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); ta.remove(); toast('Sheet copied — paste it anywhere 📋');
+  }
+});
+$('clearBtn').addEventListener('click', ()=>{
+  if(!confirm('Clear everything — pets, dates, notes and checklist ticks?')) return;
+  state = { fields:{}, pets:[blankPet()], checks:{} };
+  const t=new Date(); state.fields.start=todayStr(t); const e=new Date(); e.setDate(e.getDate()+3); state.fields.end=todayStr(e);
+  save(); syncForm(); renderAll(); toast('Cleared. Fresh sheet, fresh trip.');
+});
+$('exampleBtn').addEventListener('click', ()=>{
+  state.fields = { owner:'Jordan Lee', sitter:'Priya (next door)', reach:'Text first: 555-010-2233. On a cruise Fri–Sun, ship wifi is slow — call my sister for anything urgent.', address:'4821 W Desert Sage Ln, Phoenix', ecname:'Maria Lee (sister, has a key)', ecphone:'555-010-7788', vet:'Desert View Animal Hospital', vetphone:'555-010-4411', vetaddr:'1200 Cactus Rd — after hours: Valley ER, 900 5th Ave', spend:'Emergency care up to $500 without calling me', supplies:'Food bin in the pantry, measuring cup inside it. Leashes on the hook by the garage door.', trash:'Bins to the curb Tuesday night', plants:'Two porch pots, every other day', house:'Alarm code 4417 — disarm within 30 seconds of entering. Back door sticks: lift while you pull.', extra:'Mail in the box daily, please. Captain will tell you he has not eaten. He has. Twice.', start: state.fields.start, end: state.fields.end };
+  state.pets = [
+    {name:'Captain', type:'Dog', detail:'Lab mix, 6 yrs, 62 lbs', food:'1 level cup kibble + half a can of wet, 7am and 5pm', meds:'Joint chew (green tub) with breakfast', walk:'30-min morning walk around the block loop, harness not collar. Short evening stroll.', quirks:'Door-darter — leash on BEFORE the front door opens. Terrified of the vacuum. Sleeps on the rug by the couch, never the bed.'},
+    {name:'Miso', type:'Cat', detail:'Domestic shorthair, 3 yrs, indoor only', food:'1/4 cup kibble morning and night, bowl on the laundry counter', meds:'none', walk:'Litter box scooped daily, box in the laundry room', quirks:'Hides under the guest bed for the first day — normal. Shakes the treat bag and she appears.'}
+  ];
+  save(); syncForm(); renderAll(); toast('Example loaded — make it yours ✏️');
+});
+let toastTimer;
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),2600); }
+function syncForm(){ FIELDS.forEach(k=>{ $('f-'+k).value = state.fields[k]||''; }); }
+
+load(); syncForm(); renderAll();
+</script>
+</body>
+</html>
